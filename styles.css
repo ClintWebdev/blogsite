@@ -1,0 +1,505 @@
+/* Custom styles to enhance Tailwind CSS */
+
+/* Smooth scrolling behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Timeline card animations and visibility improvements */
+.timeline-card {
+    animation: fadeInUp 0.6s ease-out;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 1 !important; /* Ensure cards are always visible */
+    min-height: 180px; /* Ensure consistent card height */
+}
+
+.timeline-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Better text contrast for timeline cards */
+.timeline-card h3 {
+    color: #1f2937 !important; /* Darker gray for better contrast */
+    font-weight: 700;
+}
+
+.timeline-card p {
+    color: #374151 !important; /* Darker text for better readability */
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.timeline-card .text-gray-600 {
+    color: #4b5563 !important; /* Darker gray for time stamps */
+}
+
+.timeline-card .text-gray-700 {
+    color: #374151 !important; /* Ensure good contrast */
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* Enhanced card backgrounds for better text visibility */
+.timeline-card.bg-gradient-to-br {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.9)) !important;
+    border: 1px solid rgba(203, 213, 225, 0.3);
+    backdrop-filter: blur(10px);
+    /* Fallback for older browsers */
+    background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Specific improvements for each card type with better visibility */
+.timeline-card:nth-child(1) {
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.98), rgba(219, 234, 254, 0.98)) !important;
+    background-color: rgba(239, 246, 255, 0.95) !important; /* Fallback */
+}
+
+.timeline-card:nth-child(2) {
+    background: linear-gradient(135deg, rgba(240, 253, 244, 0.98), rgba(209, 250, 229, 0.98)) !important;
+    background-color: rgba(240, 253, 244, 0.95) !important; /* Fallback */
+}
+
+.timeline-card:nth-child(3) {
+    background: linear-gradient(135deg, rgba(250, 245, 255, 0.98), rgba(237, 233, 254, 0.98)) !important;
+    background-color: rgba(250, 245, 255, 0.95) !important; /* Fallback */
+}
+
+.timeline-card:nth-child(4) {
+    background: linear-gradient(135deg, rgba(255, 247, 237, 0.98), rgba(254, 235, 200, 0.98)) !important;
+    background-color: rgba(255, 247, 237, 0.95) !important; /* Fallback */
+}
+
+.timeline-card:nth-child(5) {
+    background: linear-gradient(135deg, rgba(236, 253, 245, 0.98), rgba(167, 243, 208, 0.98)) !important;
+    background-color: rgba(236, 253, 245, 0.95) !important; /* Fallback */
+}
+
+/* Emergency text visibility rules */
+.timeline-card * {
+    color: #1f2937 !important; /* Dark gray for maximum contrast */
+}
+
+.timeline-card h3 {
+    color: #111827 !important; /* Almost black for headings */
+    font-weight: 800 !important;
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.timeline-card p {
+    color: #374151 !important; /* Dark gray for paragraphs */
+    font-weight: 600 !important;
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.timeline-card strong {
+    color: #111827 !important; /* Almost black for strong text */
+    font-weight: 900 !important;
+}
+
+/* Override any potential conflicting styles */
+.timeline-card .text-gray-600,
+.timeline-card .text-gray-700,
+.timeline-card .text-gray-800 {
+    color: #1f2937 !important;
+}
+
+/* High contrast borders for better card definition */
+.timeline-card {
+    border: 2px solid rgba(156, 163, 175, 0.3) !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Animation class for better control */
+.animate-in {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* Documentation section styles */
+.documentation-card {
+    transition: all 0.3s ease;
+    opacity: 1 !important; /* Ensure documentation cards are always visible */
+}
+
+.documentation-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+.documentation-card img {
+    transition: transform 0.3s ease;
+}
+
+.documentation-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Image error handling and placeholder styling */
+.documentation-card .aspect-w-16 {
+    position: relative;
+    overflow: hidden;
+}
+
+.documentation-card .hidden {
+    display: none !important;
+}
+
+/* Responsive image containers */
+@media (max-width: 768px) {
+    .documentation-card img,
+    .documentation-card .hidden {
+        height: 200px;
+    }
+}
+
+/* Image loading animation */
+.documentation-card img {
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Enhanced gallery info section */
+.documentation-card h3 {
+    color: #111827 !important;
+    font-weight: 700;
+}
+
+.documentation-card p,
+.documentation-card li {
+    color: #374151 !important;
+}
+
+/* Lightbox effect preparation (if you want to add click-to-expand later) */
+.documentation-card img:hover {
+    cursor: pointer;
+}
+
+/* Badge styles for week indicators */
+.documentation-card .bg-blue-100,
+.documentation-card .bg-green-100,
+.documentation-card .bg-purple-100,
+.documentation-card .bg-orange-100 {
+    transition: all 0.2s ease;
+}
+
+.documentation-card .bg-blue-100:hover,
+.documentation-card .bg-green-100:hover,
+.documentation-card .bg-purple-100:hover,
+.documentation-card .bg-orange-100:hover {
+    transform: scale(1.05);
+}
+
+/* Section animations */
+section {
+    animation: slideInLeft 0.8s ease-out;
+}
+
+/* Enhanced navigation styles */
+nav a {
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Gradient text effect */
+.gradient-text {
+    background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Card hover effects */
+.hover-card {
+    transition: all 0.3s ease;
+}
+
+.hover-card:hover {
+    transform: scale(1.02);
+}
+
+/* Mobile menu animation */
+#mobile-menu {
+    transition: all 0.3s ease;
+}
+
+#mobile-menu.show {
+    display: block;
+    animation: fadeInUp 0.3s ease-out;
+}
+
+/* Progress indicator for reading */
+.progress-bar {
+    position: fixed;
+    top: 64px; /* Below navbar */
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+    z-index: 40;
+    transition: width 0.1s ease;
+}
+
+/* Hero section with background image - enhanced specificity */
+#home.hero-section,
+.hero-section {
+    background-image: url('images/bg.jpg') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    min-height: 100vh;
+    position: relative;
+    /* Fallback gradient if image doesn't load */
+    background-color: #3B82F6;
+}
+
+/* Mobile optimization for background */
+@media (max-width: 768px) {
+    #home.hero-section,
+    .hero-section {
+        background-attachment: scroll !important; /* Better performance on mobile */
+        min-height: 80vh;
+    }
+}
+
+/* Ensure the background image loads properly */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('images/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+}
+
+/* Text shadow for better readability over background image */
+.text-shadow-lg {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Enhanced backdrop blur for information card */
+#home .backdrop-blur-sm {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Ensure overlay works properly with reduced opacity */
+#home .absolute.inset-0 {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.7), rgba(139, 92, 246, 0.7));
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #3B82F6, #8B5CF6);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #2563EB, #7C3AED);
+}
+
+/* Loading animation for images */
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Print styles */
+@media print {
+    nav, footer, .no-print {
+        display: none !important;
+    }
+    
+    section {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    
+    .timeline-card {
+        break-inside: avoid;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .timeline-card {
+        border: 2px solid #000;
+    }
+    
+    nav a:hover {
+        background-color: #000;
+        color: #fff;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Focus styles for accessibility */
+button:focus,
+a:focus {
+    outline: 2px solid #3B82F6;
+    outline-offset: 2px;
+}
+
+/* Dark mode preferences */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #1f2937;
+        color: #f9fafb;
+    }
+    
+    nav {
+        background-color: #111827;
+    }
+    
+    .timeline-card {
+        background: linear-gradient(135deg, #374151, #4b5563) !important;
+        color: #f9fafb;
+    }
+}
+
+/* Typography improvements */
+h1, h2, h3, h4, h5, h6 {
+    font-feature-settings: 'liga' 1, 'kern' 1;
+    text-rendering: optimizeLegibility;
+}
+
+p {
+    line-height: 1.7;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+}
+
+/* Enhanced responsive design */
+@media (max-width: 640px) {
+    .timeline-card {
+        margin-bottom: 1rem;
+    }
+    
+    section {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .timeline-card {
+        padding: 1rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.75rem;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .timeline-card:hover {
+        transform: none;
+    }
+    
+    button, a {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
